@@ -36,6 +36,19 @@ select,button{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid v
 </head>
 <body>
  <style>
+#win{position:fixed;inset:0;z-index:130;background:#000a;display:none;align-items:center;justify-content:center;padding:20px}#win.show{display:flex}
+#win>div{background:#fff;color:#222;border-radius:20px;padding:26px 22px;max-width:330px;width:100%;text-align:center;font:16px system-ui,sans-serif;animation:wi .5s cubic-bezier(.2,1.5,.4,1)}
+#win h2{margin:4px 0;font-size:26px}#win p{margin:6px 0 10px}
+#win button{padding:11px 18px;margin:6px 4px 0;border-radius:12px;border:0;font:700 15px system-ui,sans-serif;cursor:pointer;background:#eee;color:#222}#win .pw{background:#43a047;color:#fff}
+@keyframes wi{from{transform:scale(.5);opacity:0}to{transform:none;opacity:1}}
+</style>
+<script>addEventListener('load',function(){setTimeout(function(){var N={'2':['You','','Computer',''],'1':['Player 1','','Player 2',''],'4':['Player 1','Player 2','Player 3','Player 4'],'3':['You','Computer 1','Computer 2','Computer 3']},os=start,osy=say,orr=render,w=document.createElement('div');w.id='win';w.innerHTML='<div></div>';document.body.appendChild(w);
+start=function(){var n=N[document.getElementById('mode').value]||N['2'];for(var i=0;i<4;i++)if(n[i])NAME[i]=n[i];os()};
+render=function(){orr();document.getElementById('score').innerHTML=act.map(function(p){return '<span style="'+(p===turn&&!over?'font-weight:700':'opacity:.7')+'"><span class="sw" style="background:'+COL[p]+'"></span>'+NAME[p]+' '+P[p].filter(function(v){return v===56}).length+'/4</span>'}).join('')};
+say=function(t){osy(t);if(/wins!/.test(t))setTimeout(win,1600)};
+function win(){var nm=NAME[turn],c=/^Computer/.test(nm),bx=w.firstChild;bx.style.borderTop='10px solid '+COL[turn];bx.innerHTML='<div style="font-size:54px">'+(c?'🤖':'🏆')+'</div><h2>'+(c?'Computer won':'Congratulations!')+'</h2><p><b>'+nm+'</b> ('+['Red','Green','Yellow','Blue'][turn]+') '+(c?'won. Better luck next time!':'won the game!')+'</p><button class="pw" id="wa">Play again</button><button id="wm">Menu</button>';w.classList.add('show')}
+w.onclick=function(e){var t=e.target.id;if(t==='wa'){w.classList.remove('show');start()}else if(t==='wm'){w.classList.remove('show');var m=document.getElementById('menu');if(m)m.classList.remove('hide');else start()}};render()},0)})</script>
+ <style>
 #board.shake{animation:shk .4s}
 .boom{position:absolute;z-index:8;font-size:7vmin;pointer-events:none;animation:bm .7s ease-out forwards}
 @keyframes shk{0%,100%{transform:translate(0)}20%{transform:translate(-5px,2px)}40%{transform:translate(5px,-2px)}60%{transform:translate(-4px,-2px)}80%{transform:translate(4px,2px)}}
