@@ -36,6 +36,16 @@ select,button{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid v
 </head>
 <body>
  <style>
+#board.shake{animation:shk .4s}
+.boom{position:absolute;z-index:8;font-size:7vmin;pointer-events:none;animation:bm .7s ease-out forwards}
+@keyframes shk{0%,100%{transform:translate(0)}20%{transform:translate(-5px,2px)}40%{transform:translate(5px,-2px)}60%{transform:translate(-4px,-2px)}80%{transform:translate(4px,2px)}}
+@keyframes bm{0%{transform:translate(-50%,-50%) scale(.2);opacity:1}60%{transform:translate(-50%,-50%) scale(1.6);opacity:1}100%{transform:translate(-50%,-50%) scale(2);opacity:0}}
+</style>
+<script>addEventListener('load',function(){setTimeout(function(){var of=fin;
+function pp(){nz(.05,1800,.6,1);nz(.14,200,.5,.7);setTimeout(function(){nz(.05,2200,.6,1);nz(.14,220,.5,.7)},120);[659,784,988,1319].forEach(function(f,k){setTimeout(function(){beep(f,.2,'triangle',.1)},200+k*90)});var c=document.createElement('canvas');c.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;z-index:109;pointer-events:none';c.width=innerWidth;c.height=innerHeight;document.body.appendChild(c);var g=c.getContext('2d'),ps=[],cols=['#e53935','#43a047','#fbc02d','#1e88e5','#ff9800','#e040fb','#fff'];[0,1].forEach(function(s){for(var i=0;i<70;i++){var a=-Math.PI*(.18+Math.random()*.27),sp=11+Math.random()*10;ps.push({x:s?c.width:0,y:c.height,vx:(s?-1:1)*Math.abs(Math.cos(a))*sp,vy:Math.sin(a)*sp,r:Math.random()*6,vr:Math.random()*.4-.2,w:6+Math.random()*6,h:3+Math.random()*4,c:cols[Math.random()*cols.length|0],l:1})}});
+(function fr(){g.clearRect(0,0,c.width,c.height);ps=ps.filter(function(p){return p.l>0&&p.y<c.height+40});ps.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.vx*=.985;p.vy*=.99;p.r+=p.vr;p.l-=.007;g.save();g.globalAlpha=Math.min(1,p.l*2);g.translate(p.x,p.y);g.rotate(p.r);g.fillStyle=p.c;g.fillRect(-p.w/2,-p.h/2,p.w,p.h);g.restore()});if(ps.length)requestAnimationFrame(fr);else c.remove()})()}
+fin=function(i,nv,cap){if(cap&&nv<=50){var b=document.getElementById('board'),rc=T[(ST[turn]+nv)%52],e=document.createElement('div');e.className='boom';e.textContent='💥';e.style.left=(rc[1]+.5)/15*100+'%';e.style.top=(rc[0]+.5)/15*100+'%';b.appendChild(e);setTimeout(function(){e.remove()},750);b.classList.add('shake');setTimeout(function(){b.classList.remove('shake')},420);nz(.1,180,.6,.6)}if(nv===56)pp();of(i,nv,cap)}},0)})</script>
+ <style>
 #wrap #dice.roll{animation:none!important}
 #wrap #dice.land{animation:none!important}
 #df{display:inline-block}
