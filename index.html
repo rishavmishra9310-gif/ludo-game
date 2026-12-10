@@ -35,6 +35,16 @@ select,button{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid v
 </style>
 </head>
 <body>
+ <style>
+#ex{position:fixed;inset:0;z-index:120;background:#000a;display:none;align-items:center;justify-content:center;padding:20px}
+#ex.show{display:flex}
+#ex div{background:#fff;color:#222;border-radius:16px;padding:20px;max-width:320px;width:100%;text-align:center;font:16px system-ui,sans-serif}
+#ex h3{margin:0 0 8px;font-size:20px}
+#ex p{margin:0 0 16px;opacity:.8}
+#ex button{padding:10px 16px;margin:0 4px;border-radius:10px;border:0;font:700 15px system-ui,sans-serif;cursor:pointer}
+</style>
+<div id="ex"><div><h3>⚠️ Leave this match?</h3><p>Your current game will be lost.</p><button id="exn" style="background:#e53935;color:#fff">Yes, leave</button><button id="exs" style="background:#ddd;color:#222">Keep playing</button></div></div>
+<script>(function(){var ex=document.getElementById('ex'),yes=null;function live(){try{return !over&&P.some(function(a){return a.some(function(v){return v>=0})})}catch(e){return false}}function ask(f){yes=f;ex.classList.add('show')}document.getElementById('exs').onclick=function(){ex.classList.remove('show');yes=null};document.getElementById('exn').onclick=function(){ex.classList.remove('show');var f=yes;yes=null;if(f)f()};function guard(f){return function(){var a=arguments,t=this;if(live())ask(function(){f.apply(t,a)});else f.apply(t,a)}}addEventListener('beforeunload',function(e){if(live()){e.preventDefault();e.returnValue=''}});history.pushState({g:1},'');addEventListener('popstate',function(){if(live()){history.pushState({g:1},'');ask(function(){history.go(-2)})}else history.back()});addEventListener('load',function(){setTimeout(function(){var sel=document.getElementById('mode'),cur=sel.value,os=start;start=function(){os();cur=sel.value};document.getElementById('new').onclick=guard(function(){start()});sel.onchange=function(){var nv=sel.value;if(live()){sel.value=cur;ask(function(){sel.value=nv;start()})}else start()};document.querySelectorAll('.bar button').forEach(function(b){if(b.textContent==='Menu'){b.onclick=guard(b.onclick)}})},0)})})()</script>
  <style>.ig{display:inline-block;padding:10px 18px;border-radius:999px;background:linear-gradient(45deg,#f9a03f,#e1306c,#833ab4);color:#fff!important;font:700 15px system-ui,sans-serif;text-decoration:none}</style>
 <script>addEventListener('load',function(){var h='<a class="ig" href="https://instagram.com/rishav_mishra931" target="_blank" rel="noopener">📸 Follow me on Instagram</a>';var m=document.getElementById('menu');if(m){var d=document.createElement('div');d.style.cssText='margin-top:10px;animation:mi .5s 2.4s both';d.innerHTML=h;m.appendChild(d)}var f=document.createElement('div');f.style.cssText='margin:6px 0 14px';f.innerHTML=h;document.body.appendChild(f)})</script>
  <style>
