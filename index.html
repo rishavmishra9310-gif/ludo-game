@@ -35,6 +35,17 @@ select,button{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid v
 </style>
 </head>
 <body>
+ <script>addEventListener('load',function(){
+function whistle(){if(!snd)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(500,t);o.frequency.exponentialRampToValueAtTime(1800,t+.3);g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.001,t+.32);o.connect(g);g.connect(AC.destination);o.start();o.stop(t+.33)}catch(e){}}
+function fw(){var c=document.createElement('canvas');c.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;z-index:110;pointer-events:none';c.width=innerWidth;c.height=innerHeight;document.body.appendChild(c);var g=c.getContext('2d'),ps=[],cols=['#e53935','#43a047','#fbc02d','#1e88e5','#fff','#ff9800','#e040fb'],t0=Date.now();
+function burst(){var bx=c.width*(.1+Math.random()*.8),by=c.height*(.1+Math.random()*.4),col=cols[Math.random()*cols.length|0];nz(.08,2200,.5,1);nz(.25,250,.45,.7);for(var k=1;k<4;k++)setTimeout(function(){nz(.03,3000+Math.random()*2000,.25,2)},k*90);for(var i=0;i<48;i++){var a=Math.PI*2*i/48,s=2+Math.random()*4;ps.push({x:bx,y:by,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,c:col})}}
+for(var k=0;k<12;k++)(function(k){setTimeout(function(){whistle();setTimeout(burst,300)},k*400)})(k);
+(function fr(){g.clearRect(0,0,c.width,c.height);ps=ps.filter(function(p){return p.l>0});ps.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.06;p.vx*=.99;p.l-=.013;g.globalAlpha=Math.max(p.l,0);g.fillStyle=p.c;g.beginPath();g.arc(p.x,p.y,2.6,0,6.3);g.fill()});if(Date.now()-t0<7000||ps.length)requestAnimationFrame(fr);else c.remove()})()}
+fin=function(i,nv,cap){if(nv===56)setTimeout(function(){beep(784,.15,'triangle',.1);setTimeout(function(){beep(1047,.25,'triangle',.1)},130)},100);var vs=[];if(nv<=50&&cap){var x=(ST[turn]+nv)%52;act.forEach(function(q){if(q!==turn)P[q].forEach(function(w,j){if(w>=0&&w<=50&&(ST[q]+w)%52===x)vs.push([q,j,w])})})}
+function done(){render();if(P[turn].every(function(w){return w===56})){over=true;say('🏆 '+who()+' wins!');[523,659,784,1047].forEach(function(f,k){setTimeout(function(){beep(f,.25,'triangle',.1)},k*180)});fw();document.getElementById('dice').disabled=true;return}var extra=dice===6||cap||nv===56;rolled=false;mv=[];setTimeout(function(){if(extra)prompt_();else next()},cap?400:700)}
+if(!vs.length){done();return}say(who()+' captured a pawn! 🎯');nz(.15,2600,.4,1);setTimeout(function(){beep(180,.25,'sawtooth',.1);nz(.2,300,.4,.7)},110);var mx=Math.max.apply(null,vs.map(function(v){return v[2]})),ms=Math.max(22,Math.min(90,1400/Math.max(mx,1)));
+var iv=setInterval(function(){var any=false;vs.forEach(function(v){if(v[2]>=0){v[2]--;P[v[0]][v[1]]=v[2];if(v[2]>=0)any=true}});render();beep(300+Math.max(vs[0][2],0)*6,.04,'sine',.05);if(!any){clearInterval(iv);beep(120,.25,'triangle',.1);setTimeout(done,450)}},ms)}
+})</script>
  <style>
 #dice.roll{animation:dr .98s cubic-bezier(.15,.6,.3,1) both}
 #dice.land{animation:dl .55s ease-out}
