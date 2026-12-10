@@ -35,6 +35,14 @@ select,button{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid v
 </style>
 </head>
 <body>
+ <style>
+#wrap #dice.roll{animation:none!important}
+#wrap #dice.land{animation:none!important}
+#df{display:inline-block}
+#wrap #dice.roll #df{animation:dr3 .9s cubic-bezier(.2,.6,.3,1) both}
+@keyframes dr3{from{transform:rotate(0)}to{transform:rotate(720deg)}}
+</style>
+<script>addEventListener('load',function(){var d=document.getElementById('dice'),t=d.textContent;d.innerHTML='<span id="df"></span>';var f=document.getElementById('df');f.textContent=t;Object.defineProperty(d,'textContent',{configurable:true,get:function(){return f.textContent},set:function(v){f.textContent=v}})})</script>
  <script>addEventListener('load',function(){
 function whistle(){if(!snd)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(500,t);o.frequency.exponentialRampToValueAtTime(1800,t+.3);g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.001,t+.32);o.connect(g);g.connect(AC.destination);o.start();o.stop(t+.33)}catch(e){}}
 function fw(){var c=document.createElement('canvas');c.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;z-index:110;pointer-events:none';c.width=innerWidth;c.height=innerHeight;document.body.appendChild(c);var g=c.getContext('2d'),ps=[],cols=['#e53935','#43a047','#fbc02d','#1e88e5','#fff','#ff9800','#e040fb'],t0=Date.now();
