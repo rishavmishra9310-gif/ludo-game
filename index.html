@@ -36,6 +36,20 @@ select,button{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid v
 </head>
 <body>
  <style>
+#menu{position:fixed;inset:0;z-index:90;background:#1b1b1f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;transition:opacity .35s,visibility .35s}
+#menu.hide{opacity:0;visibility:hidden}
+#menu h2{margin:0 0 8px;color:#fff;font:800 28px system-ui,sans-serif}
+#menu button[data-m]{width:min(86vw,340px);padding:16px 18px;border:0;border-radius:16px;color:#fff;font:700 18px system-ui,sans-serif;text-align:left;cursor:pointer}
+#menu small{display:block;font:400 13px system-ui,sans-serif;opacity:.85;margin-top:3px}
+@keyframes mi{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+</style>
+<div id="menu"><h2>🎲 Ludo</h2>
+<button data-m="2" style="background:#e53935;animation:mi .5s 1.9s both">🤖 vs Computer<small>You vs 1 computer</small></button>
+<button data-m="1" style="background:#43a047;animation:mi .5s 2s both">👥 1 vs 1<small>2 players on one phone</small></button>
+<button data-m="4" style="background:#fbc02d;color:#222;animation:mi .5s 2.1s both">🎉 4 Players<small>Play with friends, pass &amp; play</small></button>
+<button data-m="3" style="background:#1e88e5;animation:mi .5s 2.2s both">🤖🤖🤖 vs 3 Computers<small>You vs 3 computers</small></button></div>
+<script>(function(){var m=document.getElementById('menu');addEventListener('load',function(){var sel=document.getElementById('mode');sel.add(new Option('1 vs 1 (2 players)','1'),1);var o=start;start=function(){o();if(sel.value==='1')cpu=[]};document.getElementById('new').onclick=start;sel.onchange=start;var b=document.createElement('button');b.textContent='Menu';b.onclick=function(){m.classList.remove('hide')};document.querySelector('.bar').appendChild(b);m.querySelectorAll('button[data-m]').forEach(function(x){x.onclick=function(){sel.value=x.dataset.m;start();m.classList.add('hide')}})})})()</script>
+ <style>
 #splash{position:fixed;inset:0;z-index:99;background:#1b1b1f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;transition:opacity .5s,visibility .5s}
 #splash.out{opacity:0;visibility:hidden}
 #splash .sd{animation:sdr 1s ease-out both;filter:drop-shadow(0 10px 18px #000a)}
