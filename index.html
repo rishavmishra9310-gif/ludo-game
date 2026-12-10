@@ -35,6 +35,14 @@ select,button{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid v
 </style>
 </head>
 <body>
+ <style>
+#dice.roll{animation:dr .98s cubic-bezier(.15,.6,.3,1) both}
+#dice.land{animation:dl .55s ease-out}
+#dice.roll:disabled,#dice.land:disabled{opacity:1}
+@keyframes dr{0%{transform:rotate(0) scale(.9)}40%{transform:rotate(360deg) scale(1.25)}100%{transform:rotate(720deg) scale(1.05)}}
+@keyframes dl{0%{transform:scale(1.05)}35%{transform:scale(.9)}65%{transform:scale(1.06)}100%{transform:scale(1)}}
+</style>
+<script>addEventListener('load',function(){roll=function(){if(rolled||over)return;busy=true;var d=document.getElementById('dice'),n=0,t=[50,50,55,60,70,85,105,130,160,200];d.disabled=true;d.classList.remove('land');void d.offsetWidth;d.classList.add('roll');(function k(){d.textContent=FACE[Math.random()*6|0];nz(.045,1200+Math.random()*2800,.25,2);if(n<t.length){setTimeout(k,t[n++])}else{dice=rollv();d.textContent=FACE[dice-1];d.classList.remove('roll');void d.offsetWidth;d.classList.add('land');setTimeout(function(){d.classList.remove('land')},600);tock(170);nz(.08,500,.3);if(dice===6)setTimeout(function(){beep(880,.18,'triangle',.08)},110);if(navigator.vibrate)navigator.vibrate(dice===6?[30,40,30]:25);after()}})()}})</script>
  <style>#mode{display:none}</style>
  <style>
 #ex{position:fixed;inset:0;z-index:120;background:#000a;display:none;align-items:center;justify-content:center;padding:20px}
