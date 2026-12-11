@@ -36,6 +36,24 @@ select,button{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid v
 </head>
 <body>
  <style>
+.pn{display:flex;justify-content:center;width:40%;z-index:2;pointer-events:none}
+.pn span{pointer-events:auto;cursor:pointer;background:#fff;color:#222;border-radius:99px;padding:1px 9px;font:700 clamp(10px,2.9vw,13px) system-ui,sans-serif;box-shadow:0 1px 3px #0006;max-width:92%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ne{position:fixed;inset:0;z-index:126;background:#000a;display:none;align-items:center;justify-content:center;padding:20px}#ne.show{display:flex}
+#ne>div{background:#fff;color:#222;border-radius:16px;padding:20px;max-width:320px;width:100%;text-align:center;font:15px system-ui,sans-serif}
+#ne input{width:100%;padding:10px;border-radius:10px;border:1px solid #bbb;font:600 16px system-ui,sans-serif;margin:10px 0;background:#fff;color:#222}
+#ne button{padding:10px 16px;margin:4px;border-radius:10px;border:0;font:700 15px system-ui,sans-serif;background:#eee;color:#222}#ne .ok{background:#43a047;color:#fff}
+</style>
+<script>addEventListener('load',function(){setTimeout(function(){var B=document.getElementById('board'),pos=['left:0;top:.8%','left:60%;top:.8%','left:60%;bottom:.8%','left:0;bottom:.8%'],L=[],ed=-1,ne=document.createElement('div'),sel=document.getElementById('mode');
+function key(){return 'ludo_names_'+sel.value}
+function cus(){try{return JSON.parse(localStorage.getItem(key()))||[]}catch(x){return []}}
+function applyC(){var c=cus();for(var i=0;i<4;i++)if(c[i])NAME[i]=c[i]}
+for(var i=0;i<4;i++)(function(i){var d=document.createElement('div');d.className='pn';d.style.cssText=pos[i];d.innerHTML='<span></span>';d.firstChild.onclick=function(){ed=i;var inp=document.getElementById('nin');inp.value=NAME[i];ne.classList.add('show');inp.focus();inp.select()};B.appendChild(d);L[i]=d})(i);
+ne.id='ne';ne.innerHTML='<div><h3 style="margin:0">Edit player name</h3><input id="nin" maxlength="12"><p style="margin:0"><button class="ok" id="nok">Save</button><button id="ncl">Cancel</button></p></div>';document.body.appendChild(ne);
+ne.onclick=function(e){var t=e.target;if(t.id==='ncl'||t===ne)ne.classList.remove('show');else if(t.id==='nok'){var v=document.getElementById('nin').value.trim();if(v){NAME[ed]=v;var c=cus();c[ed]=v;try{localStorage.setItem(key(),JSON.stringify(c))}catch(x){}}ne.classList.remove('show');render()}};
+var os=start,orr=render;
+start=function(){applyC();os();applyC();if(!over&&!rolled)say(who()+"'s turn — tap the dice");render()};
+render=function(){orr();for(var i=0;i<4;i++){L[i].style.display=act.indexOf(i)>=0?'':'none';L[i].firstChild.textContent=NAME[i]+' ✎'}};render()},0)})</script>
+ <style>
 #win{position:fixed;inset:0;z-index:130;background:#000a;display:none;align-items:center;justify-content:center;padding:20px}#win.show{display:flex}
 #win>div{background:#fff;color:#222;border-radius:20px;padding:26px 22px;max-width:330px;width:100%;text-align:center;font:16px system-ui,sans-serif;animation:wi .5s cubic-bezier(.2,1.5,.4,1)}
 #win h2{margin:4px 0;font-size:26px}#win p{margin:6px 0 10px}
