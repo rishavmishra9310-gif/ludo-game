@@ -35,6 +35,17 @@ select,button{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid v
 </style>
 </head>
 <body>
+ <script>addEventListener('load',function(){setTimeout(function(){var fo=[],gone=[],exi=-1,arm=false,of=fin,os=start,ne=document.getElementById('ne'),MD=['🥇','🥈','🥉','4️⃣'];
+function fd(q){return P[q].every(function(w){return w===56})}
+function sum(q){return P[q].reduce(function(a,b){return a+Math.max(b,0)},0)}
+function bn(t){var b=document.createElement('div');b.className='bn';b.textContent=t;document.body.appendChild(b);setTimeout(function(){b.remove()},2500)}
+function row(i,q,x){return '<div class="r"><i>'+i+'</i><span class="sw" style="background:'+COL[q]+';margin:0"></span>'+NAME[q]+(x?' <small style="font-weight:400">(left)</small>':'')+'</div>'}
+function endNow(){over=true;document.getElementById('dice').disabled=true;var live=act.filter(function(q){return !fd(q)}).sort(function(a,b){return sum(b)-sum(a)}),st=fo.filter(function(q){return act.indexOf(q)>=0}).concat(live),rs=document.getElementById('rs'),h='<div style="font-size:50px">🏆</div><h2>'+(/^Computer/.test(NAME[st[0]])?'Game over':'Congratulations!')+'</h2>'+st.map(function(q,k){return row(MD[k],q)}).join('')+gone.map(function(q){return row('🚪',q,1)}).join('')+'<button class="pw" id="ra">Play again</button><button id="rm">Menu</button>';if(rs){rs.firstChild.innerHTML=h;rs.classList.add('show')}}
+function doExit(p){var old=act.slice(),i0=old.indexOf(p),was=turn===p;gone.push(p);act=act.filter(function(q){return q!==p});P[p]=[-1,-1,-1,-1];bn(NAME[p]+' left the match 🚪');if(act.filter(function(q){return !fd(q)}).length<=1){endNow();render();return}if(was){for(var s=1;s<=old.length;s++){var q=old[(i0+s)%old.length];if(act.indexOf(q)>=0&&!fd(q)){turn=q;break}}rolled=false;mv=[];busy=false;prompt_()}render()}
+function tryExit(p,w){if(over||p<0||act.indexOf(p)<0)return;if(fd(p)){bn(NAME[p]+' already finished');return}if(turn===p&&(rolled||document.getElementById('dice').disabled)){if(!w)bn(NAME[p]+' will exit after this turn');setTimeout(function(){tryExit(p,1)},500);return}doExit(p)}
+if(ne){var nb=document.createElement('button');nb.textContent='Exit match';nb.style.cssText='background:#e53935;color:#fff';ne.querySelector('p').appendChild(nb);document.querySelectorAll('.pn').forEach(function(d,i){d.firstChild.addEventListener('click',function(){exi=i;arm=false;nb.textContent='Exit match'})});nb.onclick=function(e){e.stopPropagation();if(!arm){arm=true;nb.textContent='Tap again to confirm';return}arm=false;nb.textContent='Exit match';ne.classList.remove('show');tryExit(exi)}}
+fin=function(i,nv,cap){if(nv===56&&fd(turn)&&fo.indexOf(turn)<0)fo.push(turn);of(i,nv,cap)};
+start=function(){fo.length=0;gone.length=0;os()}},500)})</script>
  <style>*{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}input{-webkit-user-select:text;user-select:text}</style>
 <script>addEventListener('contextmenu',function(e){e.preventDefault()})</script>
  <script>addEventListener('load',function(){setTimeout(function(){var of=fin;fin=function(i,nv,cap){if(nv===56&&!P[turn].every(function(w){return w===56})){var st=window.setTimeout;window.setTimeout=function(f,d){if(d===1440||d===1920)return 0;return st.apply(window,arguments)};try{of(i,nv,cap)}finally{window.setTimeout=st}}else of(i,nv,cap)}},300)})</script>
