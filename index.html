@@ -35,6 +35,8 @@ select,button{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid v
 </style>
 </head>
 <body>
+ <style>*{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}input{-webkit-user-select:text;user-select:text}</style>
+<script>addEventListener('contextmenu',function(e){e.preventDefault()})</script>
  <script>addEventListener('load',function(){setTimeout(function(){var of=fin;fin=function(i,nv,cap){if(nv===56&&!P[turn].every(function(w){return w===56})){var st=window.setTimeout;window.setTimeout=function(f,d){if(d===1440||d===1920)return 0;return st.apply(window,arguments)};try{of(i,nv,cap)}finally{window.setTimeout=st}}else of(i,nv,cap)}},300)})</script>
  <style>
 #rs{position:fixed;inset:0;z-index:135;background:#0008;display:none;align-items:center;justify-content:center;padding:20px}#rs.show{display:flex}
