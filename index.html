@@ -196,3 +196,123 @@ function prompt_(){
  if(!over&&cpu.includes(turn)){busy=true;setTimeout(roll,500)}
 }
 function rollv(){const b=P[
+turn].every(v=>v<0);let d=1+Math.random()*6|0;if(b&&(miss[turn]>=2||Math.random()<.4))d=6;miss[turn]=b&&d!==6?miss[turn]+1:0;return d}
+function roll(){
+ if(rolled||over)return;
+ busy=true;const D=$('dice'),F=$('df'),t=[50,50,55,60,70,85,105,130,160,200];let n=0;
+ D.disabled=true;D.classList.remove('roll');void D.offsetWidth;D.classList.add('roll');
+ (function k(){
+  F.textContent=FACE[Math.random()*6|0];nz(.045,1200+Math.random()*2800,.25,2);
+  if(n<t.length)return void setTimeout(k,t[n++]);
+  dice=rollv();F.textContent=FACE[dice-1];D.classList.remove('roll');tock(170);nz(.08,500,.3);
+  if(dice===6)setTimeout(()=>beep(880,.18,'triangle',.08),110);
+  if(navigator.vibrate)navigator.vibrate(dice===6?[30,40,30]:25);
+  after()
+ })()
+}
+function after(){
+ rolled=true;mv=[0,1,2,3].filter(i=>{const v=P[turn][i];return v<0?dice===6:v+dice<=56});
+ if(!mv.length){say(who()+': '+dice+' — no move possible');render();setTimeout(next,800);return}
+ say(who()+': '+dice+' rolled'+(cpu.includes(turn)?'':' — pick a pawn'));busy=cpu.includes(turn);render();
+ if(cpu.includes(turn))setTimeout(()=>move(pick()),450);else if(mv.length===1){busy=true;setTimeout(()=>move(mv[0]),500)}
+}
+function caps(p,i){const v=P[p][i],nv=v<0?0:v+dice;if(nv>50)return false;const x=(ST[p]+nv)%52;if(SAFE.includes(x))return false;return act.some(q=>q!==p&&P[q].some(w=>w>=0&&w<=50&&(ST[q]+w)%52===x))}
+const danger=x=>act.some(q=>q!==turn&&P[q].some(w=>{if(w<0||w>50)return false;const d=(x-(ST[q]+w)%52+52)%52;return d>=1&&d<=6}));
+function pick(){
+ if(lvl===0)return mv[Math.random()*mv.length|0];
+ let best=mv[0],bs=-1e9;
+ mv.forEach(i=>{const v=P[turn][i],nv=v<0?0:v+dice;let s=v+1;if(caps(turn,i))s+=100;if(v<0)s+=60;if(nv===56)s+=80;
+  if(lvl===2){if(nv<=50){const x=(ST[turn]+nv)%52;if(SAFE.includes(x))s+=25;else if(danger(x))s-=45}if(v>=0&&v<=50){const y=(ST[turn]+v)%52;if(!SAFE.includes(y)&&danger(y))s+=30}}
+  if(s>bs){bs=s;best=i}});
+ return best
+}
+function move(i){
+ busy=true;mv=[];
+ const v=P[turn][i],nv=v<0?0:v+dice,cap=caps(turn,i),sp=v<0?[0]:Array.from({length:dice},(_,k)=>v+k+1);let k=0;
+ (function step(){P[turn][i]=sp[k];tock(k%2?380:480);render();{const t=tok[turn][i];t.classList.remove('hop');void t.offsetWidth;t.classList.add('hop')}if(++k<sp.length)setTimeout(step,230);else setTimeout(()=>fin(nv,cap),350)})()
+}
+function fin(nv,cap){
+ const all=nv===56&&P[turn].filter(w=>w===56).length>=goal;
+ if(all)return finish();
+ if(nv===56){fan(1);fx(false);ban('🏠 Pawn home!')}
+ const vs=[];
+ if(nv<=50&&cap){const x=(ST[turn]+nv)%52;act.forEach(q=>{if(q!==turn)P[q].forEach((w,j)=>{if(w>=0&&w<=50&&(ST[q]+w)%52===x)vs.push([q,j,w])})});
+  const rc=T[x],e=document.createElement('div');e.className='boom';e.textContent='💥';e.style.left=(rc[1]+.5)/15*100+'%';e.style.top=(rc[0]+.5)/15*100+'%';B.appendChild(e);setTimeout(()=>e.remove(),750);B.classList.add('shake');setTimeout(()=>B.classList.remove('shake'),420)}
+ const done=()=>{render();const extra=dice===6||vs.length>0||nv===56;rolled=false;mv=[];setTimeout(()=>{if(extra)prompt_();else next()},vs.length?400:700)};
+ if(!vs.length)return done();
+ say(who()+' captured a pawn! 🎯');nz(.15,2600,.4,1);nz(.1,180,.6,.6);setTimeout(()=>{beep(180,.25,'sawtooth',.1);nz(.2,300,.4,.7)},110);
+ const mx=Math.max(...vs.map(v=>v[2])),ms=Math.max(22,Math.min(90,1400/Math.max(mx,1)));
+ const iv=setInterval(()=>{let any=false;vs.forEach(v=>{if(v[2]>=0){v[2]--;P[v[0]][v[1]]=v[2];if(v[2]>=0)any=true}});render();beep(300+Math.max(vs[0][2],0)*6,.04,'sine',.05);if(!any){clearInterval(iv);beep(120,.25,'triangle',.1);setTimeout(done,450)}},ms)
+}
+function finish(){
+ render();ranks.push(turn);const k=ranks.length-1,left=act.filter(p=>!ranks.includes(p));
+ fan();fx(k===0);ban(MD[k]+' '+NAME[turn]+' finished '+OR[k]+'!');
+ if(left.length<=1){ranks.push(...left);over=true;$('dice').disabled=true;setTimeout(results,2600);return}
+ rolled=false;mv=[];setTimeout(next,2000)
+}
+function results(){
+ const cp=/^Computer/.test(NAME[ranks[0]]);
+ show(`<div style="font-size:50px">${cp?'🤖':'🏆'}</div><h2>${cp?'Game over':'Congratulations!'}</h2>`+ranks.map((p,k)=>row(MD[k],p)).join('')+gone.map(p=>row('🚪',p,1)).join('')+'<button class="g" data-a="again">Play again</button><button data-a="menu">Menu</button>')
+}
+function next(){
+ rolled=false;mv=[];const k=act.indexOf(turn),n=act.length;
+ for(let s=1;s<=n;s++){const c=act[(k+s)%n];if(!ranks.includes(c)){turn=c;break}}
+ busy=false;prompt_()
+}
+// ---------- exit a player ----------
+function tryExit(p,w){
+ if(over||act.indexOf(p)<0)return;
+ if(ranks.includes(p)){ban(NAME[p]+' already finished');return}
+ if(turn===p&&(rolled||$('dice').disabled)){if(!w)ban(NAME[p]+' will exit after this turn');setTimeout(()=>tryExit(p,1),500);return}
+ const old=act.slice(),i0=old.indexOf(p),was=turn===p;
+ gone.push(p);act=act.filter(q=>q!==p);P[p]=[-1,-1,-1,-1];ban(NAME[p]+' left the match 🚪');
+ const alive=act.filter(q=>!ranks.includes(q));
+ if(alive.length<=1){alive.sort((a,b)=>sum(b)-sum(a));ranks.push(...alive);over=true;$('dice').disabled=true;render();results();return}
+ if(was){for(let s=1;s<=old.length;s++){const q=old[(i0+s)%old.length];if(act.includes(q)&&!ranks.includes(q)){turn=q;break}}rolled=false;mv=[];busy=false;prompt_()}
+ render()
+}
+// ---------- celebration ----------
+function fx(big){
+ const c=document.createElement('canvas');c.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;z-index:131;pointer-events:none';
+ const W=c.width=innerWidth,H=c.height=innerHeight;document.body.appendChild(c);
+ const g=c.getContext('2d'),t0=Date.now(),D=big?9000:3200,cols=['#e53935','#43a047','#fbc02d','#1e88e5','#ff9800','#e040fb','#fff'];let ps=[];
+ if(big)nz(1.8,3200,.1,.3);
+ const addp=o=>{o.l=1;ps.push(o)};
+ const rc=()=>cols[Math.random()*7|0];
+ const burst=(x,y,col,n)=>{for(let i=0;i<n;i++){const a=6.283*i/n,s=2+Math.random()*5;addp({k:0,x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,c:col,d:.013,g:.06})}};
+ const cf=(x,y,vx,vy,d)=>addp({k:1,x,y,vx,vy,c:rc(),d:d||.006,g:.12,r:Math.random()*6,vr:Math.random()*.4-.2,w:6+Math.random()*7,h:3+Math.random()*4});
+ for(let k=0;k<(big?14:3);k++)setTimeout(()=>{whs();setTimeout(()=>{const x=W*(.12+Math.random()*.76),y=H*(.1+Math.random()*.4),col=rc();bang();burst(x,y,col,56);burst(x,y,'#fff',16)},320)},k*(big?520:480));
+ [0,1].forEach(s=>setTimeout(()=>{bang();for(let i=0;i<(big?90:40);i++){const a=-Math.PI*(.18+Math.random()*.27),sp=12+Math.random()*10;cf(s?W:0,H,(s?-1:1)*Math.abs(Math.cos(a))*sp,Math.sin(a)*sp,.008)}},big?100:0));
+ (function fr(){
+  const t=Date.now()-t0;g.clearRect(0,0,W,H);
+  if(t<220){g.fillStyle='rgba(255,255,255,'+(.45-t/500)+')';g.fillRect(0,0,W,H)}
+  if(big&&t<D*.75){if(Math.random()<.5)cf(Math.random()*W,-10,Math.random()*4-2,2+Math.random()*3,.003);if(Math.random()<.05)addp({k:2,x:Math.random()*W,y:-30,vx:Math.random()*2-1,vy:2+Math.random()*3,e:['🎉','🎊','🏆','⭐','✨','🥳'][Math.random()*6|0],d:.003,g:0,s:22+Math.random()*18})}
+  ps=ps.filter(p=>p.l>0&&p.y<H+60);
+  ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.vx*=.99;p.l-=p.d;g.globalAlpha=Math.max(0,Math.min(1,p.l*2));
+   if(p.k===0){g.fillStyle=p.c;g.beginPath();g.arc(p.x,p.y,2.6,0,6.3);g.fill()}
+   else if(p.k===1){p.r+=p.vr;g.save();g.translate(p.x,p.y);g.rotate(p.r);g.fillStyle=p.c;g.fillRect(-p.w/2,-p.h/2,p.w,p.h);g.restore()}
+   else{g.font=p.s+'px serif';g.fillText(p.e,p.x,p.y)}});
+  if(t<D||ps.length)requestAnimationFrame(fr);else c.remove()
+ })()
+}
+// ---------- menu, buttons, splash, back button ----------
+const openMenu=()=>$('menu').classList.remove('hide');
+document.querySelectorAll('#menu button[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;start();$('menu').classList.add('hide')});
+$('dice').onclick=()=>{if(!rolled&&!over&&!cpu.includes(turn))roll()};
+$('snd').onclick=()=>{snd=!snd;$('snd').textContent=snd?'🔊':'🔇'};
+$('new').onclick=()=>guard(start);
+$('mn').onclick=()=>guard(openMenu);
+addEventListener('contextmenu',e=>e.preventDefault());
+addEventListener('beforeunload',e=>{if(live()){e.preventDefault();e.returnValue=''}});
+history.pushState({g:1},'');
+addEventListener('popstate',()=>{if(live()){history.pushState({g:1},'');ask(()=>history.go(-2))}else history.back()});
+$('sh').onclick=async()=>{const d={title:'Ludo',text:'Play Ludo with me! 🎲',url:location.href.split('?')[0]};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(d.url);ban('Link copied!')}}catch(e){}};
+$('hw').onclick=()=>show('<h3>How to play</h3><p>🎲 Tap the dice. You need a <b>6</b> to bring a pawn out.</p><p>👆 Tap a glowing pawn to move it.</p><p>💥 Land on an opponent to send them home (stars ★ are safe).</p><p>🏠 Get your pawns to the centre first. A 6 or a capture gives another turn.</p><button class="g" data-a="stay">Got it</button>');
+$('th').onclick=themeModal;
+function chips(id,get,set){document.querySelectorAll('#'+id+' .chip').forEach(b=>{b.classList.toggle('on',+b.dataset.v===get());b.onclick=()=>{set(+b.dataset.v);chips(id,get,set)}})}
+chips('lv',()=>lvl,v=>{lvl=v;ls('ludo_lvl',v)});chips('gl',()=>goal,v=>{goal=v;ls('ludo_goal',v)});
+{const s=$('splash'),h=()=>{s.classList.add('out');setTimeout(()=>s.remove(),600)};setTimeout(h,2000);s.onclick=h}
+start();
+</script>
+</body>
+</html>
